@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-label="RuleForge interface preview">
+  <defs>
+    <linearGradient id="hero" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#171b34"/><stop offset=".6" stop-color="#29225c"/><stop offset="1" stop-color="#5548c8"/></linearGradient>
+    <filter id="shadow"><feDropShadow dx="0" dy="14" stdDeviation="18" flood-opacity=".16"/></filter>
+  </defs>
+  <rect width="1280" height="720" rx="28" fill="#f4f6fb"/>
+  <rect width="220" height="720" rx="28" fill="#101426"/>
+  <rect x="28" y="27" width="38" height="38" rx="11" fill="#6d61ed"/>
+  <text x="47" y="53" text-anchor="middle" font-family="Arial" font-size="23" font-weight="800" fill="white">R</text>
+  <text x="79" y="43" font-family="Arial" font-size="17" font-weight="700" fill="white">RuleForge</text>
+  <text x="79" y="60" font-family="Arial" font-size="11" fill="#9ba4c1">Logic studio</text>
+  <rect x="20" y="96" width="180" height="44" rx="11" fill="#6157e8"/>
+  <text x="110" y="124" text-anchor="middle" font-family="Arial" font-size="13" font-weight="700" fill="white">+ New project</text>
+  <g font-family="Arial" font-size="13" fill="#aeb5ca">
+    <rect x="20" y="163" width="180" height="42" rx="10" fill="#ffffff" fill-opacity=".08"/><text x="45" y="189" fill="white">⌂  Overview</text>
+    <text x="45" y="235">⌨  Inputs</text><text x="45" y="280">◇  Rules</text><text x="45" y="325">◎  Analysis</text><text x="45" y="370">▶  Simulator</text><text x="45" y="415">✓  Tests</text><text x="45" y="460">⇩  Export</text>
+  </g>
+  <text x="262" y="48" font-family="Arial" font-size="11" font-weight="700" letter-spacing="1.5" fill="#6157e8">RULEFORGE PROJECT</text>
+  <text x="262" y="80" font-family="Arial" font-size="26" font-weight="800" fill="#182036">Shipping policy · Overview</text>
+  <rect x="260" y="112" width="975" height="194" rx="20" fill="url(#hero)" filter="url(#shadow)"/>
+  <rect x="292" y="144" width="88" height="26" rx="13" fill="#ffffff" fill-opacity=".12"/><text x="336" y="162" text-anchor="middle" font-family="Arial" font-size="10" font-weight="700" fill="#e2dfff">VERSION 1</text>
+  <text x="292" y="213" font-family="Arial" font-size="36" font-weight="800" fill="white">Shipping &amp; Discounts</text>
+  <text x="292" y="244" font-family="Arial" font-size="15" fill="#d8daf0">Build rules, find conflicts, and prove what happens at every edge case.</text>
+  <rect x="1015" y="185" width="170" height="46" rx="12" fill="#ffffff"/><text x="1100" y="214" text-anchor="middle" font-family="Arial" font-size="13" font-weight="700" fill="#2a2459">Run a scenario</text>
+  <g filter="url(#shadow)">
+    <rect x="260" y="326" width="225" height="108" rx="17" fill="white"/><rect x="500" y="326" width="225" height="108" rx="17" fill="white"/><rect x="740" y="326" width="225" height="108" rx="17" fill="white"/><rect x="980" y="326" width="255" height="108" rx="17" fill="white"/>
+  </g>
+  <g font-family="Arial"><text x="283" y="355" font-size="12" fill="#667085">Inputs</text><text x="283" y="398" font-size="31" font-weight="800" fill="#182036">4</text><text x="523" y="355" font-size="12" fill="#667085">Rules</text><text x="523" y="398" font-size="31" font-weight="800" fill="#182036">6</text><text x="763" y="355" font-size="12" fill="#667085">Tests</text><text x="763" y="398" font-size="31" font-weight="800" fill="#182036">30</text><text x="1003" y="355" font-size="12" fill="#667085">Analysis health</text><text x="1003" y="398" font-size="31" font-weight="800" fill="#6157e8">82%</text></g>
+  <rect x="260" y="454" width="630" height="226" rx="18" fill="white" filter="url(#shadow)"/><text x="286" y="487" font-family="Arial" font-size="12" font-weight="700" letter-spacing="1.5" fill="#6157e8">STRUCTURE</text><text x="286" y="517" font-family="Arial" font-size="20" font-weight="800" fill="#182036">Logic map</text>
+  <g font-family="Arial" font-size="12"><rect x="286" y="542" width="578" height="42" rx="10" fill="#f7f8fc"/><text x="301" y="568" fill="#667085">Priority 10</text><text x="395" y="568" font-weight="700" fill="#182036">Default shipping</text><text x="700" y="568" fill="#6157e8">shipping_cost = 8</text><rect x="286" y="592" width="578" height="42" rx="10" fill="#f7f8fc"/><text x="301" y="618" fill="#667085">Priority 100</text><text x="395" y="618" font-weight="700" fill="#182036">Free shipping over $50</text><text x="700" y="618" fill="#6157e8">shipping_cost = 0</text></g>
+  <rect x="910" y="454" width="325" height="226" rx="18" fill="white" filter="url(#shadow)"/><text x="935" y="487" font-family="Arial" font-size="12" font-weight="700" letter-spacing="1.5" fill="#6157e8">ANALYSIS</text><text x="935" y="517" font-family="Arial" font-size="20" font-weight="800" fill="#182036">1 conflict found</text>
+  <rect x="935" y="542" width="275" height="84" rx="12" fill="#fff0f0"/><circle cx="961" cy="568" r="12" fill="#c92a2a"/><text x="961" y="573" text-anchor="middle" font-family="Arial" font-size="13" font-weight="800" fill="white">!</text><text x="984" y="565" font-family="Arial" font-size="12" font-weight="700" fill="#8f1f1f">Conflicting outcomes</text><text x="984" y="586" font-family="Arial" font-size="11" fill="#8f1f1f">Two rules set discount_percent</text><text x="984" y="602" font-family="Arial" font-size="11" fill="#8f1f1f">differently at the same priority.</text>
+</svg>

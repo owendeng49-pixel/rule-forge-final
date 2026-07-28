@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="92" height="92" viewBox="0 0 92 92" role="img" aria-label="RuleForge logo">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8f86ff"/><stop offset="1" stop-color="#5146c5"/></linearGradient></defs>
+  <rect width="92" height="92" rx="26" fill="#101426"/>
+  <path d="M24 23h25c13 0 21 7 21 18 0 8-4 14-12 17l13 19H55L44 60h-6v17H24V23zm14 12v13h10c5 0 8-2 8-7 0-4-3-6-8-6H38z" fill="url(#g)"/>
+</svg>

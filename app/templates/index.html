@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="RuleForge turns business policies into rules you can analyze, test, explain, and export.">
+  <title>RuleForge — Business logic you can prove</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">R</div>
+        <div>
+          <strong>RuleForge</strong>
+          <span>Logic studio</span>
+        </div>
+      </div>
+
+      <button class="button button-primary button-full" id="new-project-button" type="button">
+        <span aria-hidden="true">＋</span> New project
+      </button>
+
+      <nav class="nav-list" aria-label="Workspace sections">
+        <button class="nav-item active" data-tab="overview" type="button"><span aria-hidden="true">⌂</span> Overview</button>
+        <button class="nav-item" data-tab="inputs" type="button"><span aria-hidden="true">⌨</span> Inputs</button>
+        <button class="nav-item" data-tab="rules" type="button"><span aria-hidden="true">◇</span> Rules</button>
+        <button class="nav-item" data-tab="analysis" type="button"><span aria-hidden="true">◎</span> Analysis</button>
+        <button class="nav-item" data-tab="simulator" type="button"><span aria-hidden="true">▶</span> Simulator</button>
+        <button class="nav-item" data-tab="tests" type="button"><span aria-hidden="true">✓</span> Tests</button>
+        <button class="nav-item" data-tab="export" type="button"><span aria-hidden="true">⇩</span> Export</button>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+      <button class="nav-item" id="theme-toggle" type="button"><span aria-hidden="true">◐</span> Toggle theme</button>
+      <a class="nav-item link-item" href="/api/docs" target="_blank" rel="noreferrer"><span aria-hidden="true">↗</span> API docs</a>
+    </aside>
+
+    <main id="main-content" class="main-content" tabindex="-1">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" id="page-eyebrow">Workspace</p>
+          <h1 id="page-title">Projects</h1>
+        </div>
+        <div class="topbar-actions">
+          <span class="save-state" id="save-state" aria-live="polite">Ready</span>
+          <button class="button button-ghost" id="delete-project-button" type="button" hidden>Delete</button>
+          <button class="button button-primary" id="save-project-button" type="button" hidden>Save changes</button>
+        </div>
+      </header>
+
+      <section id="project-picker" class="project-picker">
+        <div class="hero-card">
+          <div class="hero-copy">
+            <span class="pill">Deterministic • Explainable • Portable</span>
+            <h2>Turn policies into software you can prove works.</h2>
+            <p>Build decision rules, catch contradictions, generate edge cases, trace every result, and export production-ready logic.</p>
+            <div class="hero-actions">
+              <button class="button button-primary" type="button" data-create-template="shipping">Open the sample project</button>
+              <button class="button button-secondary" type="button" id="blank-project-button">Start from scratch</button>
+            </div>
+          </div>
+          <div class="hero-visual" aria-label="Example rule flow">
+            <div class="flow-node"><span>Input</span><strong>Order total: $60</strong></div>
+            <div class="flow-line"></div>
+            <div class="flow-node accent"><span>Rule matched</span><strong>Free shipping over $50</strong></div>
+            <div class="flow-line"></div>
+            <div class="flow-node success"><span>Output</span><strong>Shipping cost: $0</strong></div>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Start quickly</p>
+            <h2>Project templates</h2>
+          </div>
+        </div>
+        <div class="template-grid">
+          {% for template in templates %}
+          <article class="template-card">
+            <div class="template-icon" aria-hidden="true">{% if template.id == 'shipping' %}↗{% elif template.id == 'refunds' %}↩{% else %}⌾{% endif %}</div>
+            <h3>{{ template.name }}</h3>
+            <p>{{ template.description }}</p>
+            <button class="text-button" type="button" data-create-template="{{ template.id }}">Use template <span aria-hidden="true">→</span></button>
+          </article>
+          {% endfor %}
+        </div>
+
+        <div class="section-heading project-list-heading">
+          <div>
+            <p class="eyebrow">Your work</p>
+            <h2>Saved projects</h2>
+          </div>
+        </div>
+        <div id="project-list" class="project-grid" aria-live="polite"></div>
+      </section>
+
+      <section id="workspace" hidden>
+        <section class="tab-panel" data-panel="overview">
+          <div class="workspace-hero">
+            <div>
+              <span class="pill" id="project-version">Version 1</span>
+              <h2 id="project-name-display">Untitled project</h2>
+              <p id="project-description-display"></p>
+            </div>
+            <button class="button button-secondary" type="button" data-tab-target="simulator">Run a scenario</button>
+          </div>
+          <div class="metric-grid">
+            <article class="metric-card"><span>Inputs</span><strong id="metric-inputs">0</strong><small>Typed values</small></article>
+            <article class="metric-card"><span>Rules</span><strong id="metric-rules">0</strong><small>Active decisions</small></article>
+            <article class="metric-card"><span>Tests</span><strong id="metric-tests">0</strong><small>Regression cases</small></article>
+            <article class="metric-card"><span>Health</span><strong id="metric-health">—</strong><small>Static analysis</small></article>
+          </div>
+          <div class="two-column">
+            <article class="panel-card">
+              <div class="card-header"><div><p class="eyebrow">Structure</p><h3>Logic map</h3></div><button class="text-button" type="button" data-tab-target="rules">Edit rules →</button></div>
+              <div id="logic-map" class="logic-map"></div>
+            </article>
+            <article class="panel-card">
+              <div class="card-header"><div><p class="eyebrow">Workflow</p><h3>Build with confidence</h3></div></div>
+              <ol class="step-list">
+                <li><span>1</span><div><strong>Define inputs</strong><p>Add the values your policy needs.</p></div></li>
+                <li><span>2</span><div><strong>Build rules</strong><p>Set conditions, priorities, and outcomes.</p></div></li>
+                <li><span>3</span><div><strong>Analyze and test</strong><p>Find conflicts and lock in expected behavior.</p></div></li>
+                <li><span>4</span><div><strong>Export</strong><p>Download verified Python, JavaScript, or JSON.</p></div></li>
+              </ol>
+            </article>
+          </div>
+        </section>
+
+        <section class="tab-panel" data-panel="inputs" hidden>
+          <div class="content-header"><div><p class="eyebrow">Data model</p><h2>Inputs</h2><p>Define the typed values available to your rules.</p></div><button class="button button-primary" id="add-input-button" type="button">＋ Add input</button></div>
+          <div id="inputs-list" class="stack-list"></div>
+        </section>
+
+        <section class="tab-panel" data-panel="rules" hidden>
+          <div class="content-header"><div><p class="eyebrow">Decision logic</p><h2>Rules</h2><p>Higher-priority rules run later and can override defaults.</p></div><button class="button button-primary" id="add-rule-button" type="button">＋ Add rule</button></div>
+          <div id="rules-list" class="rule-grid"></div>
+        </section>
+
+        <section class="tab-panel" data-panel="analysis" hidden>
+          <div class="content-header"><div><p class="eyebrow">Static checks</p><h2>Analysis</h2><p>Find contradictions and structural problems before your rules ship.</p></div><button class="button button-primary" id="run-analysis-button" type="button">Run analysis</button></div>
+          <div id="analysis-summary" class="analysis-summary empty-result"><strong>No analysis yet</strong><p>Run the analyzer to inspect this project.</p></div>
+          <div id="analysis-list" class="finding-list"></div>
+        </section>
+
+        <section class="tab-panel" data-panel="simulator" hidden>
+          <div class="content-header"><div><p class="eyebrow">Explainable execution</p><h2>Simulator</h2><p>Enter a scenario and inspect every rule decision.</p></div><button class="button button-primary" id="run-simulation-button" type="button">Run scenario</button></div>
+          <div class="two-column simulator-layout">
+            <article class="panel-card"><h3>Scenario</h3><form id="scenario-form" class="form-grid"></form></article>
+            <article class="panel-card"><h3>Outputs</h3><div id="simulation-output" class="empty-result"><strong>Nothing to show yet</strong><p>Run a scenario to see the final values.</p></div></article>
+          </div>
+          <article class="panel-card trace-card"><div class="card-header"><div><p class="eyebrow">Audit trail</p><h3>Execution trace</h3></div></div><div id="trace-list" class="trace-list"></div></article>
+        </section>
+
+        <section class="tab-panel" data-panel="tests" hidden>
+          <div class="content-header"><div><p class="eyebrow">Regression safety</p><h2>Generated tests</h2><p>Create boundary and pairwise scenarios directly from your rules.</p></div><div class="button-row"><button class="button button-secondary" id="generate-tests-button" type="button">Generate tests</button><button class="button button-secondary" id="capture-tests-button" type="button">Capture baselines</button><button class="button button-primary" id="run-tests-button" type="button">Run tests</button></div></div>
+          <div id="test-summary" class="analysis-summary empty-result"><strong>No tests yet</strong><p>Generate scenarios to start a regression suite.</p></div>
+          <div id="tests-list" class="test-list"></div>
+        </section>
+
+        <section class="tab-panel" data-panel="export" hidden>
+          <div class="content-header"><div><p class="eyebrow">Portable logic</p><h2>Export</h2><p>Move verified rules into another application without RuleForge.</p></div></div>
+          <div class="export-grid">
+            <article class="export-card"><div class="file-icon">PY</div><h3>Python</h3><p>Standalone evaluator with no third-party runtime dependencies.</p><a class="button button-secondary export-link" data-format="python" href="#">Download .py</a></article>
+            <article class="export-card"><div class="file-icon">JS</div><h3>JavaScript</h3><p>Portable ES module for web or Node.js applications.</p><a class="button button-secondary export-link" data-format="javascript" href="#">Download .js</a></article>
+            <article class="export-card"><div class="file-icon">{ }</div><h3>JSON</h3><p>The complete project definition for storage or integrations.</p><a class="button button-secondary export-link" data-format="json" href="#">Download .json</a></article>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="project-dialog" class="modal">
+    <form method="dialog" id="project-form">
+      <div class="modal-header"><div><p class="eyebrow">New workspace</p><h2>Create a project</h2></div><button class="icon-button" value="cancel" aria-label="Close">×</button></div>
+      <label>Project name<input id="project-name-input" required maxlength="120" value="My policy"></label>
+      <label>Description<textarea id="project-description-input" rows="3" maxlength="1000" placeholder="What decisions will this project make?"></textarea></label>
+      <label>Starting point<select id="project-template-input"><option value="">Blank project</option><option value="shipping">Shipping & Discounts</option><option value="refunds">Refund Eligibility</option><option value="access">Employee Access</option></select></label>
+      <div class="modal-actions"><button class="button button-ghost" value="cancel">Cancel</button><button class="button button-primary" id="confirm-project-button" value="default">Create project</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="input-dialog" class="modal">
+    <form method="dialog" id="input-form">
+      <div class="modal-header"><div><p class="eyebrow">Data model</p><h2 id="input-dialog-title">Add input</h2></div><button class="icon-button" value="cancel" aria-label="Close">×</button></div>
+      <input type="hidden" id="input-edit-index">
+      <label>Display label<input id="input-label" required placeholder="Order total"></label>
+      <label>Field name<input id="input-name" required pattern="[A-Za-z_][A-Za-z0-9_]*" placeholder="order_total"><small>Letters, numbers, and underscores only.</small></label>
+      <label>Type<select id="input-type"><option value="number">Number</option><option value="text">Text</option><option value="boolean">True / false</option><option value="date">Date</option><option value="select">Selection list</option></select></label>
+      <label>Default value<input id="input-default" placeholder="0"></label>
+      <label id="input-options-wrap" hidden>Options<input id="input-options" placeholder="regular, premium, employee"><small>Separate options with commas.</small></label>
+      <div class="modal-actions"><button class="button button-ghost" value="cancel">Cancel</button><button class="button button-primary" id="confirm-input-button" value="default">Save input</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="rule-dialog" class="modal modal-wide">
+    <form method="dialog" id="rule-form">
+      <div class="modal-header"><div><p class="eyebrow">Decision logic</p><h2 id="rule-dialog-title">Add rule</h2></div><button class="icon-button" value="cancel" aria-label="Close">×</button></div>
+      <input type="hidden" id="rule-edit-index">
+      <div class="form-grid two-up">
+        <label>Rule name<input id="rule-name" required placeholder="Free shipping over $50"></label>
+        <label>Priority<input id="rule-priority" type="number" value="100"></label>
+      </div>
+      <label>Description<textarea id="rule-description" rows="2" placeholder="Explain the policy in one sentence."></textarea></label>
+      <div class="form-grid two-up">
+        <label>Condition matching<select id="rule-match"><option value="all">All conditions must match</option><option value="any">Any condition may match</option></select></label>
+        <label class="toggle-label"><input id="rule-enabled" type="checkbox" checked><span>Rule enabled</span></label>
+      </div>
+      <section class="builder-section"><div class="card-header"><div><p class="eyebrow">When</p><h3>Conditions</h3></div><button class="text-button" id="add-condition-button" type="button">＋ Add condition</button></div><div id="condition-builder" class="builder-list"></div></section>
+      <section class="builder-section"><div class="card-header"><div><p class="eyebrow">Then</p><h3>Actions</h3></div><button class="text-button" id="add-action-button" type="button">＋ Add action</button></div><div id="action-builder" class="builder-list"></div></section>
+      <div class="modal-actions"><button class="button button-ghost" value="cancel">Cancel</button><button class="button button-primary" id="confirm-rule-button" value="default">Save rule</button></div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

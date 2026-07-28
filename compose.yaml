@@ -1,0 +1,11 @@
+services:
+  ruleforge:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: sqlite:////data/ruleforge.db
+    volumes:
+      - ruleforge-data:/data
+volumes:
+  ruleforge-data:
